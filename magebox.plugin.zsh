@@ -118,12 +118,13 @@ function mbflush() {
 }
 
 # Completions (cached from magebox completion zsh)
-if [[ ! -f "$ZSH_CACHE_DIR/completions/_magebox" ]]; then
-  typeset -g -A _comps
-  autoload -Uz _magebox
-  _comps[magebox]=_magebox
-fi
+# Always register: a cached file that compinit indexed earlier may lack the mapping
+typeset -g -A _comps
+autoload -Uz _magebox
+_comps[magebox]=_magebox
 
+# The leading -v is needed: without it, magebox forwards "completion" to
+# n98-magerun2 when that is available, which returns completions for magerun2
 {
-  command magebox completion zsh 2>/dev/null | tee "$ZSH_CACHE_DIR/completions/_magebox" > /dev/null
+  command magebox -v completion zsh 2>/dev/null | tee "$ZSH_CACHE_DIR/completions/_magebox" > /dev/null
 } &|

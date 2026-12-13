@@ -4,6 +4,14 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Fixed
+
+- Tab completion returned `n98-magerun2` completions, because magebox forwards `completion` to magerun2 when it is available
+- Tab completion is now registered even when an earlier cached completion file exists
+- Repository URL in the README installation instructions
+
 ## [1.0.0] - 2026-03-28
 
 ### Added
